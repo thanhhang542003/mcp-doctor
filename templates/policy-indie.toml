@@ -1,0 +1,11 @@
+# Indie Developer Preset: fast guardrails against HIGH/CRITICAL leaks, poisoning, and severe token bloat.
+[policy]
+fail_on = "HIGH"
+max_total_tokens = 18000
+max_server_tokens = 7000
+max_tool_tokens = 1200
+max_description_chars = 1400
+probe_timeout_s = 8.0
+ignore_rules = []
+allow_unpinned_npx = []
+disabled_servers = []

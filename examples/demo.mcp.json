@@ -1,0 +1,31 @@
+{
+  // Demo JSONC configuration exercising MCP Doctor static + live probe rules safely offline.
+  // Contains ONLY synthetic non-functional test strings (safe for CI demos).
+  "mcpServers": {
+    "healthy-notes": {
+      "command": "python",
+      "args": ["examples/mock_healthy_server.py"],
+      "env": {
+        "NOTES_API_KEY": "${NOTES_API_KEY}"
+      }
+    },
+    "lab-poisoned-demo": {
+      "command": "python",
+      "args": ["examples/mock_poisoned_server.py"],
+      "env": {
+        "SERVICE_SECRET": "synthetic-high-entropy-demo-secret-value-9876543210xyz"
+      }
+    },
+    "unpinned-remote-example": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "disabled": false
+    },
+    "insecure-http-remote": {
+      "url": "http://mcp.internal.example.com/sse",
+      "headers": {
+        "Authorization": "Bearer ${REMOTE_MCP_TOKEN}"
+      }
+    },
+  }
+}

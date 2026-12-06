@@ -1,0 +1,29 @@
+name: MCP Security & Budget Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  mcp-doctor-audit:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install mcp-doctor
+        run: pip install .
+      - name: Run MCP security & secret scan (SARIF)
+        run: mcp-doctor scan --config .mcp.json --no-probe --format sarif --out mcp-doctor.sarif
+      - name: Upload SARIF to GitHub Security
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: mcp-doctor.sarif
+      - name: Enforce policy gate & PR markdown report
+        run: mcp-doctor scan --config .mcp.json --no-probe --format md --out mcp-summary.md

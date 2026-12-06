@@ -1,0 +1,13 @@
+stages:
+  - security
+
+mcp_doctor_scan:
+  stage: security
+  image: python:3.12-slim
+  script:
+    - pip install --no-cache-dir .
+    - mcp-doctor scan --config .mcp.json --no-probe --format html --out mcp-doctor-report.html
+  artifacts:
+    when: always
+    paths:
+      - mcp-doctor-report.html

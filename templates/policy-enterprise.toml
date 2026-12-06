@@ -1,0 +1,11 @@
+# Enterprise Security Preset: tight token budget, strict pinning, zero tolerance on HIGH/CRITICAL risks.
+[policy]
+fail_on = "MEDIUM"
+max_total_tokens = 12000
+max_server_tokens = 4500
+max_tool_tokens = 900
+max_description_chars = 1000
+probe_timeout_s = 10.0
+ignore_rules = []
+allow_unpinned_npx = []
+disabled_servers = []
