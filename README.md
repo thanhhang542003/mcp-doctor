@@ -84,6 +84,9 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 The **MCP Doctor Pro (`$15` one-time)** bundle on Polar.sh includes the complete offline source package, ready-to-paste CI/CD templates (`templates/`), pre-built interactive demo report (`examples/sample-report.html`), the 15-rule hardening playbook (`docs/PRO-PLAYBOOK.md`), and a `Pro` license key.
 
+- [Get MCP Doctor Pro ($15 one-time on Polar.sh)](https://buy.polar.sh/polar_cl_MwFD58gTaDhruXUh4Kb9PyzT37NocV8Hxx8gG2UcjTL)
+- [Run MCP Security & Token Budget Scanner on Apify Store](https://apify.com/toanhang0504/mcp-doctor-scanner)
+
 ## License
 
 MIT — Copyright (c) 2026 ToanHangDev (`thanhhang542003`)
