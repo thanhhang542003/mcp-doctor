@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mcp-doctor"
+name = "mcp-doctor-cli"
 version = "1.0.0"
 description = "Zero-dependency MCP security auditor, tool-poisoning & secret scanner, rug-pull lockfile & context token budget profiler"
 readme = "README.md"
